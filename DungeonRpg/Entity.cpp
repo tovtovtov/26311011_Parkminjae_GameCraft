@@ -37,3 +37,9 @@ bool Entity::IsActive() const
 {
     return m_isActive;
 }
+
+// ∑ª¥ı∏µ ±Ì¿Ã
+float Entity::GetRenderDepth() const
+{
+    return m_position.y;
+}

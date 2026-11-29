@@ -2,15 +2,25 @@
 #include "App.h"
 #include "Player.h"
 #include "Mob.h"
+#include "Tree.h"
 
 #include <iostream>
+#include <vector>
+
+namespace
+{
+    // 벽 높이 (타일): 윗면 아래 앞면 줄 수
+    // 윗면 타일의 실제 바닥 위치 = 윗면 + WALL_HEIGHT 줄
+    const int WALL_HEIGHT = 2;
+}
 
 DebugScene::DebugScene(
     ResourceManager& resourceManager,
     InputManager& inputManager
 )
     : m_resourceManager(resourceManager),
-    m_inputManager(inputManager)
+    m_inputManager(inputManager),
+    m_uiManager(inputManager)
 {
 }
 
@@ -31,58 +41,73 @@ void DebugScene::Init()
         m_resourceManager.GetAnimationManager();
 
     // =================================
-    // 1. CSV 맵 데이터 로드
+    // 1. CSV 맵 데이터 로드 (Main_Stage)
     // =================================
 
-    bool groundLoaded = m_groundMap.LoadCSV(
-        "resource/map/MapData/testmap_Ground.csv"
-    );
+    const std::string mapPath = "resource/map/MapData/Main_Stage_";
 
-    bool wallLoaded = m_wallMap.LoadCSV(
-        "resource/map/MapData/testmap_Wall.csv"
-    );
+    bool loaded =
+        m_groundMap.LoadCSV(mapPath + "ground.csv") &&
+        m_wallMap.LoadCSV(mapPath + "Wall.csv") &&
+        m_wallRoofMap.LoadCSV(mapPath + "roof.csv") &&
+        m_propsMap.LoadCSV(mapPath + "props.csv") &&
+        m_plantMap.LoadCSV(mapPath + "plant.csv") &&
+        m_collisionLayerMap.LoadCSV(mapPath + "collision.csv");
 
-    bool wallRoofLoaded = m_wallRoofMap.LoadCSV(
-        "resource/map/MapData/testmap_Roof.csv"
-    );
-
-    if (!groundLoaded || !wallLoaded || !wallRoofLoaded)
+    if (!loaded)
     {
         std::cerr << "Failed to load map data\n";
         return;
     }
 
-    if (m_groundMap.GetWidth() != m_wallMap.GetWidth() ||
-        m_groundMap.GetWidth() != m_wallRoofMap.GetWidth() ||
-        m_groundMap.GetHeight() != m_wallMap.GetHeight() ||
-        m_groundMap.GetHeight() != m_wallRoofMap.GetHeight())
+    const MapData* layers[] =
     {
-        std::cerr << "Map layer size mismatch\n";
-        return;
+        &m_wallMap, &m_wallRoofMap, &m_propsMap,
+        &m_plantMap, &m_collisionLayerMap
+    };
+
+    for (const MapData* layer : layers)
+    {
+        if (layer->GetWidth() != m_groundMap.GetWidth() ||
+            layer->GetHeight() != m_groundMap.GetHeight())
+        {
+            std::cerr << "Map layer size mismatch\n";
+            return;
+        }
     }
 
     // =================================
     // 2. 맵 텍스처 로드
     // =================================
 
+    const std::string texturePath =
+        "resource/map/Pixel_Art_Top_Down/Texture/";
+
     int groundTexture = textureManager.Load(
-        "ground",
-        "resource/map/Pixel_Art_Top_Down/Texture/TX Tileset Grass.png"
+        "ground", texturePath + "TX Tileset Grass.png"
     );
 
     int wallTexture = textureManager.Load(
-        "wall",
-        "resource/map/Pixel_Art_Top_Down/Texture/TX Tileset Wall.png"
+        "wall", texturePath + "TX Tileset Wall.png"
     );
 
     int wallRoofTexture = textureManager.Load(
-        "wall_roof",
-        "resource/map/Pixel_Art_Top_Down/Texture/TX Tileset Stone Ground.png"
+        "wall_roof", texturePath + "TX Tileset Stone Ground.png"
+    );
+
+    int propsTexture = textureManager.Load(
+        "props", texturePath + "TX Props with Shadow.png"
+    );
+
+    int plantTexture = textureManager.Load(
+        "plant", texturePath + "TX Plant with Shadow.png"
     );
 
     if (groundTexture < 0 ||
         wallTexture < 0 ||
-        wallRoofTexture < 0)
+        wallRoofTexture < 0 ||
+        propsTexture < 0 ||
+        plantTexture < 0)
     {
         std::cerr << "Failed to load map textures\n";
         return;
@@ -92,25 +117,36 @@ void DebugScene::Init()
     // 3. 맵 렌더러 초기화
     // =================================
 
-    m_groundRenderer.Init(
-        &m_groundMap,
-        groundTexture,
-        256,
-        256
-    );
+    m_groundRenderer.Init(&m_groundMap, groundTexture, 256, 256);
+    m_wallRenderer.Init(&m_wallMap, wallTexture, 512, 512);
+    m_wallRoofRenderer.Init(&m_wallRoofMap, wallRoofTexture, 256, 256);
+    m_propsRenderer.Init(&m_propsMap, propsTexture, 512, 512);
+    m_plantRenderer.Init(&m_plantMap, plantTexture, 512, 512);
 
-    m_wallRenderer.Init(
-        &m_wallMap,
-        wallTexture,
-        512,
-        512
-    );
+    // 벽 윗면 위 장식 타일 분리 (같은 Wall 텍스처 사용)
+    SplitWallLayer();
+    m_wallTopRenderer.Init(&m_wallTopMap, wallTexture, 512, 512);
 
-    m_wallRoofRenderer.Init(
-        &m_wallRoofMap,
-        wallRoofTexture,
-        256,
-        256
+    // =================================
+    // 3-1. 충돌 정보 생성
+    // =================================
+
+    // 큰 장애물 소품 타일 (석상, 상자, 비석, 통, 표지판, 큰 바위 등)
+    // 석상 머리, 룬 문양, 작은 돌, 투명 타일은 통과
+    const std::vector<int> blockingPropTiles =
+    {
+        30, 35, 46, 51, 55, 71, 78, 83, 85, 91,
+        107, 109, 115, 123, 125, 137, 149, 151, 167,
+        242, 243, 244, 249
+    };
+
+    m_collisionManager.Build(
+        m_groundMap,
+        m_collisionLayerMap,
+        m_wallRoofMap,
+        m_propsMap,
+        blockingPropTiles,
+        WALL_HEIGHT
     );
 
     // =================================
@@ -181,6 +217,23 @@ void DebugScene::Init()
 
     animationManager.AddFromRow(
         "attack_right", playerTexture, 11, 6, 0.07f, 64, 64
+    );
+
+    // Hurt (피격 경직, 5프레임)
+    animationManager.AddFromRow(
+        "hurt_right", playerTexture, 12, 5, 0.06f, 64, 64
+    );
+
+    animationManager.AddFromRow(
+        "hurt_left", playerTexture, 13, 5, 0.06f, 64, 64
+    );
+
+    animationManager.AddFromRow(
+        "hurt_down", playerTexture, 14, 5, 0.06f, 64, 64
+    );
+
+    animationManager.AddFromRow(
+        "hurt_up", playerTexture, 15, 5, 0.06f, 64, 64
     );
 
     // =================================
@@ -312,50 +365,258 @@ void DebugScene::Init()
     }
 
     // =================================
-    // 플레이어 생성
+    // 5-3. 스킬 이펙트 애니메이션 등록
     // =================================
 
-    Player* player = m_entityManager.CreateEntity<Player>(
+    auto RegisterEffect =
+        [&](const std::string& name,
+            const std::string& path,
+            int frameCount,
+            float duration,
+            int width,
+            int height)
+        {
+            int texture = textureManager.Load(name, path);
+
+            if (texture < 0)
+            {
+                std::cerr << "Failed to load: "
+                    << path << '\n';
+
+                return false;
+            }
+
+            return animationManager.AddFromStrip(
+                name,
+                texture,
+                frameCount,
+                duration,
+                width,
+                height
+            );
+        };
+
+    std::string effectPath =
+        "resource/effect/PixelHolyEffectsPack/Skills/";
+
+    // 힐 (64x64, 12프레임)
+    RegisterEffect(
+        "fx_heal", effectPath + "Heal.png",
+        12, 0.06f, 64, 64
+    );
+
+    // 무적 보호막 (64x64, 11프레임, 반복 재생)
+    RegisterEffect(
+        "fx_shield", effectPath + "HolyShield.png",
+        11, 0.08f, 64, 64
+    );
+
+    // 강화 버프 발동 (64x128, 13프레임)
+    RegisterEffect(
+        "fx_enhance", effectPath + "SwordOfJustice.png",
+        13, 0.1f, 64, 128
+    );
+
+    // 필살기 빛 기둥 (128x128, 12프레임)
+    RegisterEffect(
+        "fx_pillar", effectPath + "HeavensFury.png",
+        12, 0.07f, 128, 128
+    );
+
+    // 검기 3종 x 4방향 (64x64)
+    // 오른쪽은 원본, 나머지 방향은 회전 / 반전한 시트 사용
+    // 비행 시간(약 0.6초) 동안 한 번 재생되도록 프레임 시간 설정
+    {
+        const char* slashTypes[] = { "A", "B", "C" };
+        const char* slashKeys[] = { "a", "b", "c" };
+        const int slashFrames[] = { 5, 4, 7 };
+
+        const char* directions[] = { "right", "left", "up", "down" };
+        const char* fileSuffix[] = { "", "_Left", "_Up", "_Down" };
+
+        for (int type = 0; type < 3; ++type)
+        {
+            float frameDuration =
+                0.6f / static_cast<float>(slashFrames[type]);
+
+            for (int dir = 0; dir < 4; ++dir)
+            {
+                std::string name =
+                    std::string("fx_slash_") +
+                    slashKeys[type] + "_" + directions[dir];
+
+                std::string path =
+                    effectPath + "HolySlash_" +
+                    slashTypes[type] + fileSuffix[dir] + ".png";
+
+                RegisterEffect(
+                    name, path,
+                    slashFrames[type], frameDuration, 64, 64
+                );
+            }
+        }
+    }
+
+    // =================================
+    // 5-4. 나무 애니메이션 등록 (208x208, 9프레임)
+    // =================================
+
+    for (int type = 1; type <= Tree::TYPE_COUNT; ++type)
+    {
+        std::string prefix = "tree" + std::to_string(type);
+        std::string path =
+            "resource/object/tree/Tree" + std::to_string(type);
+
+        int rightTexture = textureManager.Load(
+            prefix + "_fall_right", path + "_FallRight.png"
+        );
+
+        int leftTexture = textureManager.Load(
+            prefix + "_fall_left", path + "_FallLeft.png"
+        );
+
+        if (rightTexture < 0 || leftTexture < 0)
+        {
+            std::cerr << "Failed to load tree texture: "
+                << path << '\n';
+
+            continue;
+        }
+
+        // 서 있는 모습: 쓰러짐 시트 첫 프레임
+        animationManager.AddFromStrip(
+            prefix + "_idle", rightTexture, 1, 1.0f, 208, 208
+        );
+
+        animationManager.AddFromStrip(
+            prefix + "_fall_right", rightTexture, 9, 0.08f, 208, 208
+        );
+
+        animationManager.AddFromStrip(
+            prefix + "_fall_left", leftTexture, 9, 0.08f, 208, 208
+        );
+    }
+
+    // =================================
+    // 6. 플레이어 생성 (중앙 광장)
+    // =================================
+
+    const int tileSize = m_groundMap.GetTileSize();
+
+    m_player = m_entityManager.CreateEntity<Player>(
         m_inputManager,
         animationManager,
         m_entityManager
     );
 
+    // 발 위치가 중앙 타일(45, 45) 가운데에 오도록 배치
+    // (Player 발 위치 = 좌상단 + (64, 94))
+    m_player->SetPosition(VEC2{
+        45.0f * tileSize + tileSize * 0.5f - 64.0f,
+        45.0f * tileSize + tileSize * 0.5f - 94.0f
+    });
+
+    m_player->SetCollisionManager(&m_collisionManager);
+
     // =================================
-    // 몬스터 생성
+    // 6-1. 나무 오브젝트 생성
     // =================================
 
-    // 몬스터 1
-    m_entityManager.CreateEntity<Mob>(
-        VEC2{ 800.0f, 480.0f },
-        * player,
-        m_groundMap,
-        m_wallMap,
-        animationManager,
-        30,
-        70.0f,
-        6.0f,
-        9.0f,
-        5,
-        10,
-        "monster1"
+    CreateTreesFromPlantLayer();
+
+    // =================================
+    // 6-2. 몬스터 생성
+    // 타일 좌표는 중앙에서 도달 가능하고 주변 3x3이 비어 있는 위치
+    // 안쪽: monster1, 바깥쪽: monster2 (더 강함)
+    // =================================
+
+    // 타일 좌표 -> Mob 좌상단 (Mob 발 위치 = 좌상단 + (48, 72))
+    auto MobPosition = [tileSize](int tileX, int tileY)
+        {
+            return VEC2{
+                tileX * tileSize + tileSize * 0.5f - 48.0f,
+                tileY * tileSize + tileSize * 0.5f - 72.0f
+            };
+        };
+
+    const MapData& blockMap = m_collisionManager.GetBlockMap();
+
+    const int innerSpawns[][2] =
+    {
+        { 60, 41 }, { 57, 61 }, { 28, 32 },
+        { 27, 48 }, { 53, 28 }, { 40, 28 }
+    };
+
+    for (const auto& spawn : innerSpawns)
+    {
+        m_entityManager.CreateEntity<Mob>(
+            MobPosition(spawn[0], spawn[1]),
+            *m_player,
+            m_groundMap,
+            blockMap,
+            animationManager,
+            30,         // 체력
+            70.0f,      // 이동 속도
+            6.0f,       // 감지 거리 (타일)
+            9.0f,       // 추적 포기 거리 (타일)
+            3,          // 최소 배회 반경
+            6,          // 최대 배회 반경
+            "monster1",
+            5,          // 공격력
+            44.0f,      // 공격 거리 (px)
+            1.5f,       // 공격 쿨타임
+            5           // 처치 경험치
+        );
+    }
+
+    const int outerSpawns[][2] =
+    {
+        { 58, 17 }, { 31, 81 }, { 14, 71 }, { 25, 9 },
+        { 49, 6 }, { 84, 38 }, { 68, 68 }, { 45, 83 }
+    };
+
+    for (const auto& spawn : outerSpawns)
+    {
+        m_entityManager.CreateEntity<Mob>(
+            MobPosition(spawn[0], spawn[1]),
+            *m_player,
+            m_groundMap,
+            blockMap,
+            animationManager,
+            60,         // 체력
+            60.0f,      // 이동 속도
+            7.0f,       // 감지 거리 (타일)
+            11.0f,      // 추적 포기 거리 (타일)
+            3,          // 최소 배회 반경
+            6,          // 최대 배회 반경
+            "monster2",
+            10,         // 공격력
+            52.0f,      // 공격 거리 (px)
+            2.0f,       // 공격 쿨타임
+            12          // 처치 경험치
+        );
+    }
+
+    // =================================
+    // 6-3. 카메라
+    // =================================
+
+    m_camera.SetViewSize(1280.0f, 720.0f);
+
+    m_camera.SetWorldSize(
+        m_collisionManager.GetWorldWidth(),
+        m_collisionManager.GetWorldHeight()
     );
 
-    // 몬스터 2
-    m_entityManager.CreateEntity<Mob>(
-        VEC2{ 1120.0f, 800.0f },
-        * player,
-        m_groundMap,
-        m_wallMap,
-        animationManager,
-        50,
-        55.0f,
-        6.0f,
-        9.0f,
-        5,
-        10,
-        "monster2"
-    );
+    m_camera.Follow(m_player->GetCenter());
+
+    Camera::SetCurrent(&m_camera);
+
+    // =================================
+    // 6-4. UI
+    // =================================
+
+    m_uiManager.Init(textureManager, m_player);
 
     // =================================
     // 7. 배경 음악
@@ -369,30 +630,185 @@ void DebugScene::Init()
     soundManager.Play("background_music", true);*/
 }
 
+void DebugScene::CreateTreesFromPlantLayer()
+{
+    auto& animationManager =
+        m_resourceManager.GetAnimationManager();
+
+    for (int y = 0; y < m_plantMap.GetHeight(); ++y)
+    {
+        for (int x = 0; x < m_plantMap.GetWidth(); ++x)
+        {
+            for (int type = 0; type < Tree::TYPE_COUNT; ++type)
+            {
+                const Tree::TreeInfo& info = Tree::GetInfo(type);
+
+                // 좌상단 타일과 밑동 타일이 모두 일치하면 나무 블록
+                if (m_plantMap.GetTile(x, y) != info.topLeftTile)
+                    continue;
+
+                if (m_plantMap.GetTile(
+                    x + info.trunkTileX,
+                    y + info.trunkTileY) != info.trunkTile)
+                    continue;
+
+                // plant 레이어에서 나무 타일 제거 (Tree가 대신 그림)
+                for (int dy = 0; dy < info.heightTiles; ++dy)
+                {
+                    for (int dx = 0; dx < info.widthTiles; ++dx)
+                    {
+                        int expected =
+                            info.topLeftTile + dy * 16 + dx;
+
+                        if (m_plantMap.GetTile(x + dx, y + dy) == expected)
+                            m_plantMap.SetTile(x + dx, y + dy, -1);
+                    }
+                }
+
+                m_entityManager.CreateEntity<Tree>(
+                    animationManager,
+                    m_collisionManager,
+                    *m_player,
+                    type,
+                    x,
+                    y
+                );
+
+                break;
+            }
+        }
+    }
+}
+
+void DebugScene::SplitWallLayer()
+{
+    m_wallTopMap.Create(
+        m_wallMap.GetWidth(),
+        m_wallMap.GetHeight(),
+        -1
+    );
+
+    for (int y = 0; y < m_wallMap.GetHeight(); ++y)
+    {
+        for (int x = 0; x < m_wallMap.GetWidth(); ++x)
+        {
+            int tile = m_wallMap.GetTile(x, y);
+
+            // 윗면 위에 놓인 Wall 타일은 윗면 쪽으로 이동
+            if (tile != -1 && m_wallRoofMap.GetTile(x, y) != -1)
+            {
+                m_wallTopMap.SetTile(x, y, tile);
+                m_wallMap.SetTile(x, y, -1);
+            }
+        }
+    }
+}
+
 void DebugScene::Update()
 {
+    // UI 입력 (Tab: 능력치 창)
+    m_uiManager.Update();
+
+    // 능력치 창이 열려 있으면 게임 일시정지
+    if (m_uiManager.IsWindowOpen())
+        return;
+
     float deltaTime =
         App::GetInstance().GetTimeSystem().GetDeltaTime();
 
     // 모든 활성 Entity 업데이트
     m_entityManager.Update(deltaTime);
+
+    // 캐릭터끼리 겹침 해소
+    m_collisionManager.ResolveCharacterOverlaps(m_entityManager);
+
+    // 사망 / 종료된 Entity 제거
+    m_entityManager.RemoveInactive();
+
+    // 카메라가 플레이어를 따라감
+    if (m_player != nullptr)
+    {
+        m_camera.Follow(m_player->GetCenter());
+    }
+}
+
+void DebugScene::RenderEntitiesWithWallTops()
+{
+    const int tileSize = m_groundMap.GetTileSize();
+
+    std::vector<Entity*> renderList = m_entityManager.GetRenderList();
+
+    // 화면에 보이는 줄 범위
+    const VEC2& cameraPosition = m_camera.GetPosition();
+
+    int startRow = static_cast<int>(cameraPosition.y) / tileSize - 1;
+    int endRow = static_cast<int>(
+        cameraPosition.y + m_camera.GetViewHeight()
+        ) / tileSize + 1;
+
+    if (startRow < 0)
+        startRow = 0;
+
+    if (endRow > m_groundMap.GetHeight() - 1)
+        endRow = m_groundMap.GetHeight() - 1;
+
+    size_t index = 0;
+
+    for (int row = startRow; row <= endRow; ++row)
+    {
+        // 이 줄 윗면의 깊이 = 벽 앞면 바닥선
+        float rowDepth =
+            static_cast<float>((row + WALL_HEIGHT + 1) * tileSize);
+
+        // 벽 바닥선보다 위(뒤)에 있는 Entity를 먼저 그림
+        while (index < renderList.size() &&
+            renderList[index]->GetRenderDepth() < rowDepth)
+        {
+            renderList[index]->Render();
+            ++index;
+        }
+
+        // 윗면 -> 윗면 위 장식 순서
+        m_wallRoofRenderer.RenderRow(row);
+        m_wallTopRenderer.RenderRow(row);
+    }
+
+    // 남은 Entity (화면 아래쪽, 이펙트)
+    while (index < renderList.size())
+    {
+        renderList[index]->Render();
+        ++index;
+    }
 }
 
 void DebugScene::Render()
 {
-    // 바닥
+    // 바닥 및 캐릭터보다 아래 레이어 (벽 앞면 포함)
     m_groundRenderer.Render();
-
-    // 플레이어 및 게임 객체
-    m_entityManager.Render();
-
-    // 지붕 및 벽
-    m_wallRoofRenderer.Render();
     m_wallRenderer.Render();
+    m_propsRenderer.Render();
+    m_plantRenderer.Render();
+
+    // 캐릭터 / 오브젝트와 벽 윗면 (깊이 정렬)
+    RenderEntitiesWithWallTops();
+
+    // UI는 항상 맨 위
+    m_uiManager.Render();
 }
 
 void DebugScene::Destroy()
 {
     // 생성된 모든 Entity 삭제
     m_entityManager.Clear();
+
+    m_player = nullptr;
+
+    // UI가 플레이어를 참조하지 않도록 해제
+    m_uiManager.SetPlayer(nullptr);
+
+    // 이 씬의 카메라 등록 해제
+    if (Camera::GetCurrent() == &m_camera)
+    {
+        Camera::SetCurrent(nullptr);
+    }
 }

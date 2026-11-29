@@ -67,7 +67,7 @@ bool Pathfinder::FindPath(
         return true;
 
     const int total = width * height;
-    const int INF = std::numeric_limits<int>::max();
+    const int INF = (std::numeric_limits<int>::max)();
 
     auto ToIndex = [width](int x, int y)
         {

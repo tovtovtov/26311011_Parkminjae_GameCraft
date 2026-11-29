@@ -40,3 +40,29 @@ bool InputManager::IsUp(int key) const
 
     return m_keyboard[key] == EINPUT_UP;
 }
+
+int InputManager::GetMouseX() const
+{
+    return g2_GetMouseX();
+}
+
+int InputManager::GetMouseY() const
+{
+    return g2_GetMouseY();
+}
+
+bool InputManager::IsMouseDown(int button) const
+{
+    if (button < 0 || button >= MAX_INPUT_BTN)
+        return false;
+
+    return g2_GetMouseEvent(button) == EINPUT_DOWN;
+}
+
+bool InputManager::IsMousePress(int button) const
+{
+    if (button < 0 || button >= MAX_INPUT_BTN)
+        return false;
+
+    return g2_GetMouseEvent(button) == EINPUT_PRESS;
+}

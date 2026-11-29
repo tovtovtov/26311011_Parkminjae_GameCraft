@@ -1,102 +1,305 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="App" Collapsed="true">
-    <Position X="9.75" Y="1.25" Width="1.5" />
+    <Position X="33.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAQAAAAAgAA4ACAAAAhABAAAAAAhACIAggAAI=</HashCode>
+      <HashCode>AAQAAEAAQAAAAAgAA4ACAAAAhABAAAAAAhADIAwgCAI=</HashCode>
       <FileName>App.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ResourceManager" Collapsed="true">
-    <Position X="8" Y="2.25" Width="1.5" />
+    <Position X="29.75" Y="2.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAACAAEAQAAACAAAAAAAAAgAAAAAgAAAAAAAEAA=</HashCode>
       <FileName>ResourceManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TextureManager" Collapsed="true">
-    <Position X="8" Y="3.25" Width="1.5" />
+    <Position X="29.75" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAgAAAAAAAAABAAAAAAAAABAgAAAAAAAAAAAAAAAg=</HashCode>
       <FileName>TextureManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SoundManager" Collapsed="true">
-    <Position X="4.5" Y="3.25" Width="1.5" />
+    <Position X="35" Y="2.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAgAAAAAAAAABAQAAAAAAAAAgAAAAAoAACAAAAAAA=</HashCode>
+      <HashCode>AAgAgAAAAAAAAIJAQgAAAAAABAwBAAAAoAACEAAAAIA=</HashCode>
       <FileName>SoundManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="AnimationManager" Collapsed="true">
-    <Position X="6.25" Y="1.25" Width="1.5" />
+    <Position X="29.75" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAABAAAAAAIAAAAgAAAAAAAAgAAgAAAA=</HashCode>
+      <HashCode>AABAAAAAAAAAAABAAAAAAIAAAAgAAAAAAAAgAAgAAAA=</HashCode>
       <FileName>AnimationManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="AnimationClip" Collapsed="true">
-    <Position X="4.5" Y="1.25" Width="1.5" />
+    <Position X="28" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AQAAEAAAADAwAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>AnimationClip.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SpriteFrame" Collapsed="true">
-    <Position X="6.25" Y="3.25" Width="1.5" />
+    <Position X="28" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AABAgAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAA=</HashCode>
       <FileName>SpriteFrame.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Animator" Collapsed="true">
-    <Position X="8" Y="1.25" Width="1.5" />
+    <Position X="31.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAIgAAAAEAAAAAAAAAAAAAAAAAAAAAgBAAAAQBAAA=</HashCode>
+      <HashCode>AAQAIgAAAAEQAAAAAAAAAAAAAAAIAAgAhBABAAQBAAA=</HashCode>
       <FileName>Animator.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="InputManager" Collapsed="true">
-    <Position X="4.5" Y="2.25" Width="1.5" />
+    <Position X="31.5" Y="1.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAAAAAABRAAAAAAAAAAAAAAEAIAAAAAA=</HashCode>
+      <HashCode>AAQAAAAAAAAEAAAgAABRAABAAAAAAAAAAAEAIAAAAAA=</HashCode>
       <FileName>InputManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Scene" Collapsed="true">
-    <Position X="2" Y="1.25" Width="1.5" />
+    <Position X="12.75" Y="6.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAQABAAAAAABACAAAAAAA=</HashCode>
       <FileName>Scene.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SceneManager" Collapsed="true">
-    <Position X="9.75" Y="2.25" Width="1.5" />
+    <Position X="31.5" Y="2.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQACAAAAAAAAEAAAAAAAAAAAABAAAAAABAAAAAAAgQ=</HashCode>
+      <HashCode>AAQACAAAAAAAAEAAAAAAAAAAAABAAAAAARAAEAAAAgQ=</HashCode>
       <FileName>SceneManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TimeSystem" Collapsed="true">
-    <Position X="9.75" Y="3.25" Width="1.5" />
+    <Position X="31.5" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>ABQAEgAAAAAAAQAAEAAAAAAAAAAAAAQAAAACAAIAAAA=</HashCode>
       <FileName>TimeSystem.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Player" Collapsed="true">
-    <Position X="6.25" Y="2.25" Width="1.5" />
+  <Class Name="SceneGamePlay" Collapsed="true">
+    <Position X="13.75" Y="7.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAQAAACAAAAAAAAAAAAAAAAAAAAEAABAAAQgCAAA=</HashCode>
+      <HashCode>BKQABgAgAEAARYUATBIGCISSAABBQAAAABAOACgACAA=</HashCode>
+      <FileName>SceneGamePlay.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Camera" Collapsed="true">
+    <Position X="35" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BACCQBABAKAAAQAAAAAACCAAAAEIAAACAQAAEIAAAAE=</HashCode>
+      <FileName>Camera.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UIManager" Collapsed="true">
+    <Position X="33.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CFYEBgBgQTIFpVE0ASAGAUCQVwEYiAIgiBECgAoBZcI=</HashCode>
+      <FileName>UIManager.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SceneTitle" Collapsed="true">
+    <Position X="11.5" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BgRAAoABAAAAAACAgAADAAIAAABAgAAACBAKAAgAAAA=</HashCode>
+      <FileName>SceneTitle.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MapData" Collapsed="true">
+    <Position X="33.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ARAAAAAAAAAAAAABAAAAAABAAAABAECAAAAEEUIAAAA=</HashCode>
+      <FileName>MapData.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MapRenderer" Collapsed="true">
+    <Position X="35" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAhADAAAAAAAAAAAAAAAAAAAQAAABACQAAAEAA=</HashCode>
+      <FileName>MapRenderer.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EntityManager" Collapsed="true">
+    <Position X="29.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQBAACAAIAAAQAAABAQAgAAAAAAAUAAEJAgAABAAAA=</HashCode>
+      <FileName>EntityManager.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Entity" Collapsed="true">
+    <Position X="18.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAQAAAAAACAAAAAAEAAAAAAAACAAAgAIABAAAIAAAAA=</HashCode>
+      <FileName>Entity.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Character" Collapsed="true">
+    <Position X="22.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAQIQgAKAgQAQEQoQIAAIIgGIAAACgiAGrRA=</HashCode>
+      <FileName>Character.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Player" Collapsed="true">
+    <Position X="18.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IASAQaCgAIAMAACAkQACQ4ADIAAxAIAoBhAAgQgAIOA=</HashCode>
       <FileName>Player.h</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="DebugScene" Collapsed="true">
-    <Position X="2" Y="2.5" Width="1.5" />
+  <Class Name="Mob" Collapsed="true">
+    <Position X="21" Y="6.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAQIAAAEAAAAAAAAAGAAAAAABAAAAAEBACAAgAAAA=</HashCode>
-      <FileName>DebugScene.h</FileName>
+      <HashCode>ACQABUAAIAABBAAgQKIECgAiYAQAQAWSKpAEgAESAAg=</HashCode>
+      <FileName>Mob.h</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="Boss" Collapsed="true">
+    <Position X="23.25" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CBYIAUABICABAACoYKoEwIAAQiQgIBAAABAAhAxQAKA=</HashCode>
+      <FileName>Boss.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Effect" Collapsed="true">
+    <Position X="12" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAwCAQAiAACAAAAAAIAAAAAABAAAIABARAAAAAAA=</HashCode>
+      <FileName>Effect.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SwordWave" Collapsed="true">
+    <Position X="14.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAUAAQAAAABAACAAICAAAABAAIIBAgAIABAABACAAAA=</HashCode>
+      <FileName>SwordWave.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LightPillar" Collapsed="true">
+    <Position X="16.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>iAUAAQQAAAAIACAAAAAAAAAAEEABAAAMABAAQACABAA=</HashCode>
+      <FileName>LightPillar.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WorldObject" Collapsed="true">
+    <Position X="25.5" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAgA=</HashCode>
+      <FileName>WorldObject.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Tree" Collapsed="true">
+    <Position X="25.5" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAJQAgAACBgAAAAABEAIAAAAAAAEAIIBAAgQgAAAA=</HashCode>
+      <FileName>Tree.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pathfinder" Collapsed="true">
+    <Position X="28" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAA=</HashCode>
+      <FileName>Pathfinder.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SkillManager" Collapsed="true">
+    <Position X="33.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gQQAAACAAAAAAAAAAwAAEAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <FileName>SkillManager.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Skill" Collapsed="true">
+    <Position X="16.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAUCAAGgAQgEABBAACAAUAABhAAAAACACAAAAAgBBAQ=</HashCode>
+      <FileName>Skill.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="HealSkill" Collapsed="true">
+    <Position X="16.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAEEAABAAAAAAAAABAABAAAAAAACIAAAAAA=</HashCode>
+      <FileName>HealSkill.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InvincibleSkill" Collapsed="true">
+    <Position X="18.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAwAAEkAABAAAAARAAAAAABAQCAAAAAAAAAAAA=</HashCode>
+      <FileName>InvincibleSkill.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EnhanceSkill" Collapsed="true">
+    <Position X="20.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AMQYAAQwAIEkAADACACARAAAAgABgACAAAkAAAAAAAk=</HashCode>
+      <FileName>EnhanceSkill.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UltimateSkill" Collapsed="true">
+    <Position X="11.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAAAAAEMAANAAAAAgAAAAAABAAAAAEABBAAAAAA=</HashCode>
+      <FileName>UltimateSkill.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MeleeSkill" Collapsed="true">
+    <Position X="14" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAQAAAAAAAAAABAAAAAAAAABEAAAAAAQAgAAAAAAAA=</HashCode>
+      <FileName>MeleeSkill.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CollisionManager" Collapsed="true">
+    <Position X="28" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAQgAAAAAAAAAAAAAAAAAQCAAiAAABAREEAiAAAA=</HashCode>
+      <FileName>CollisionManager.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Struct Name="`anonymous-namespace'::RowInfo" Collapsed="true">
+    <Position X="35" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAAAAAACAAAAAAAAAABAAA=</HashCode>
+      <FileName>UIManager.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="`anonymous-namespace'::FontCache" Collapsed="true">
+    <Position X="29.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAABAQBAAQBAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UIManager.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="`anonymous-namespace'::ComboHit" Collapsed="true">
+    <Position X="28" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACAAAgAAAAAAAAAAAAAAAAAAAAAAAAQAAAAA=</HashCode>
+      <FileName>Boss.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="`anonymous-namespace'::Node" Collapsed="true">
+    <Position X="31.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAABgAAAAAAA=</HashCode>
+      <FileName>Pathfinder.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="`anonymous-namespace'::NodeCompare" Collapsed="true">
+    <Position X="33.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Pathfinder.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
   <Font Name="맑은 고딕" Size="9" />
 </ClassDiagram>

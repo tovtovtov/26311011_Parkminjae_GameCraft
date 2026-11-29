@@ -1,6 +1,8 @@
 #include "App.h"
 #include "glc2d.h"
-#include "DebugScene.h"
+#include "SceneTitle.h"
+
+#include <string>
 
 // 현재 App 객체를 가리키는 포인터
 App* App::s_instance = nullptr;
@@ -59,12 +61,16 @@ bool App::Init()
     // 시간 시스템 초기화
     m_timeSystem.Init();
 
+    // 사운드 로드 (씬이 바뀌어도 유지)
+    LoadSounds();
+
     // 엔진에 Update와 Render 콜백 등록
     g2_SetFrameMove(&App::FrameMoveCallback);
     g2_SetRender(&App::RenderCallback);
 
+    // 시작 화면
     m_sceneManager.ChangeScene(
-        new DebugScene(m_resourceManager, m_inputManager)
+        new SceneTitle(m_resourceManager, m_inputManager)
     );
 
     m_isInitialized = true;
@@ -73,6 +79,29 @@ bool App::Init()
     return true;
 }
 
+
+// 사운드 로드
+void App::LoadSounds()
+{
+    SoundManager& sound = m_resourceManager.GetSoundManager();
+
+    const std::string path = "resource/sound/";
+
+    // 배경 음악 (파일 자체 음량을 낮춰 둠)
+    sound.Load("bgm", path + "bgm.mp3");
+
+    // 효과음: 빠르게 겹쳐 재생될 수 있는 소리는 채널 여러 개
+    sound.LoadChannels("sword_swing", path + "sword_swing.wav", 3);
+    sound.LoadChannels("hurt", path + "hurt.wav", 4);
+    sound.LoadChannels("mob_death", path + "mob_death.wav", 3);
+    sound.LoadChannels("explosion", path + "explosion.wav", 4);
+    sound.LoadChannels("footstep", path + "footstep.wav", 2);
+    sound.Load("heal", path + "heal.wav");
+
+    // 결과 창
+    sound.Load("complete", path + "complete.wav");
+    sound.Load("defeated", path + "defeated.wav");
+}
 
 // 종료
 void App::Destroy()

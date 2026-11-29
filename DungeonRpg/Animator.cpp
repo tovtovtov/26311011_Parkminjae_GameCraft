@@ -1,6 +1,7 @@
 
 #include "Animator.h"
 #include "glc2d.h"
+#include "Camera.h"
 
 Animator::Animator(const AnimationManager& manager)
     : m_animationManager(manager),
@@ -8,7 +9,8 @@ Animator::Animator(const AnimationManager& manager)
     m_currentFrame(0),
     m_elapsedTime(0.0f),
     m_loop(true),
-    m_finished(false)
+    m_finished(false),
+    m_playSpeed(1.0f)
 {
 }
 
@@ -39,7 +41,7 @@ void Animator::Update(float deltaTime)
     if (m_currentClip->GetFrameCount() == 0)
         return;
 
-    m_elapsedTime += deltaTime;
+    m_elapsedTime += deltaTime * m_playSpeed;
 
     while (m_elapsedTime >=
         m_currentClip->GetFrame(m_currentFrame).GetDuration())
@@ -72,7 +74,8 @@ void Animator::Update(float deltaTime)
 
 void Animator::Render(
     const VEC2& position,
-    const VEC2& scale) const
+    const VEC2& scale,
+    DWORD color) const
 {
     if (m_currentClip == nullptr)
         return;
@@ -80,15 +83,39 @@ void Animator::Render(
     const SpriteFrame& frame =
         m_currentClip->GetFrame(m_currentFrame);
 
+    // 월드 좌표 -> 화면 좌표 (카메라 적용)
+    VEC2 screenPosition = Camera::ToScreen(position);
+
     g2_Draw2D(
         m_currentClip->GetTextureKey(),
         &frame.GetSrcRect(),
-        &position,
-        &scale
+        &screenPosition,
+        &scale,
+        nullptr,
+        0.0f,
+        color
     );
 }
 
 bool Animator::IsFinished() const
 {
     return m_finished;
+}
+
+int Animator::GetCurrentFrame() const
+{
+    return m_currentFrame;
+}
+
+void Animator::SetPlaySpeed(float speed)
+{
+    if (speed <= 0.0f)
+        return;
+
+    m_playSpeed = speed;
+}
+
+float Animator::GetPlaySpeed() const
+{
+    return m_playSpeed;
 }

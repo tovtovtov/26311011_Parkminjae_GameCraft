@@ -49,7 +49,7 @@
     <Filter Include="Scene">
       <UniqueIdentifier>{cdea5127-86b1-432f-810a-5a0a53107128}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scene\DebugScene">
+    <Filter Include="Scene\SceneGamePlay">
       <UniqueIdentifier>{6f6e9ecd-cbc0-4953-abfe-bf983a940460}</UniqueIdentifier>
     </Filter>
     <Filter Include="Map">
@@ -81,6 +81,30 @@
     </Filter>
     <Filter Include="EntityManager\Entity\Character\Mob">
       <UniqueIdentifier>{c4424ea3-a24c-41e4-8744-7828a32ffaa5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity\Effect">
+      <UniqueIdentifier>{3d8bcb6f-1a64-47c6-88a5-54e83e862ba1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\Camera">
+      <UniqueIdentifier>{293d9bf3-8602-46a3-bed5-fa4cdc7a32f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CollisionManager">
+      <UniqueIdentifier>{3e982d1f-55f8-4606-8894-bc3a0a7983a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity\WorldObject">
+      <UniqueIdentifier>{45a1830d-8847-481f-89eb-e75ea4f7fcfe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity\WorldObject\Tree">
+      <UniqueIdentifier>{a45eee31-9646-4843-8d13-ac94d847cd6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\UIManager">
+      <UniqueIdentifier>{b2d80500-e24b-4081-9236-be9d3875bb38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity\Character\Boss">
+      <UniqueIdentifier>{459ee6f2-f178-4d0e-9c87-debf6dd517ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\SceneTitle">
+      <UniqueIdentifier>{2ed9d9ed-2ce8-4a71-a77a-3feaf967f12b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -130,8 +154,11 @@
     <ClCompile Include="_configLib.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="DebugScene.cpp">
-      <Filter>Scene\DebugScene</Filter>
+    <ClCompile Include="SceneGamePlay.cpp">
+      <Filter>Scene\SceneGamePlay</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneTitle.cpp">
+      <Filter>Scene\SceneTitle</Filter>
     </ClCompile>
     <ClCompile Include="MapRenderer.cpp">
       <Filter>Map</Filter>
@@ -162,6 +189,45 @@
     </ClCompile>
     <ClCompile Include="SkillManager.cpp">
       <Filter>SkillManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect.cpp">
+      <Filter>EntityManager\Entity\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="SwordWave.cpp">
+      <Filter>EntityManager\Entity\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="LightPillar.cpp">
+      <Filter>EntityManager\Entity\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="HealSkill.cpp">
+      <Filter>SkillManager\Skill</Filter>
+    </ClCompile>
+    <ClCompile Include="InvincibleSkill.cpp">
+      <Filter>SkillManager\Skill</Filter>
+    </ClCompile>
+    <ClCompile Include="EnhanceSkill.cpp">
+      <Filter>SkillManager\Skill</Filter>
+    </ClCompile>
+    <ClCompile Include="UltimateSkill.cpp">
+      <Filter>SkillManager\Skill</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Scene\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionManager.cpp">
+      <Filter>CollisionManager</Filter>
+    </ClCompile>
+    <ClCompile Include="WorldObject.cpp">
+      <Filter>EntityManager\Entity\WorldObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Tree.cpp">
+      <Filter>EntityManager\Entity\WorldObject\Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="UIManager.cpp">
+      <Filter>Scene\UIManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Boss.cpp">
+      <Filter>EntityManager\Entity\Character\Boss</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -204,8 +270,11 @@
     <ClInclude Include="Player.h">
       <Filter>EntityManager\Entity\Character\Player</Filter>
     </ClInclude>
-    <ClInclude Include="DebugScene.h">
-      <Filter>Scene\DebugScene</Filter>
+    <ClInclude Include="SceneGamePlay.h">
+      <Filter>Scene\SceneGamePlay</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneTitle.h">
+      <Filter>Scene\SceneTitle</Filter>
     </ClInclude>
     <ClInclude Include="MapRenderer.h">
       <Filter>Map</Filter>
@@ -236,6 +305,48 @@
     </ClInclude>
     <ClInclude Include="SkillManager.h">
       <Filter>SkillManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect.h">
+      <Filter>EntityManager\Entity\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="SwordWave.h">
+      <Filter>EntityManager\Entity\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="LightPillar.h">
+      <Filter>EntityManager\Entity\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="HealSkill.h">
+      <Filter>SkillManager\Skill</Filter>
+    </ClInclude>
+    <ClInclude Include="InvincibleSkill.h">
+      <Filter>SkillManager\Skill</Filter>
+    </ClInclude>
+    <ClInclude Include="EnhanceSkill.h">
+      <Filter>SkillManager\Skill</Filter>
+    </ClInclude>
+    <ClInclude Include="UltimateSkill.h">
+      <Filter>SkillManager\Skill</Filter>
+    </ClInclude>
+    <ClInclude Include="CombatUtil.h">
+      <Filter>EntityManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>Scene\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionManager.h">
+      <Filter>CollisionManager</Filter>
+    </ClInclude>
+    <ClInclude Include="WorldObject.h">
+      <Filter>EntityManager\Entity\WorldObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Tree.h">
+      <Filter>EntityManager\Entity\WorldObject\Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="UIManager.h">
+      <Filter>Scene\UIManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Boss.h">
+      <Filter>EntityManager\Entity\Character\Boss</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

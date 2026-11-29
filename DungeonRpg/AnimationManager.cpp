@@ -50,6 +50,46 @@ bool AnimationManager::AddFromRow(
     return true;
 }
 
+bool AnimationManager::AddFromStrip(
+    const std::string& name,
+    int textureKey,
+    int frameCount,
+    float frameDuration,
+    int width,
+    int height,
+    int row)
+{
+    if (textureKey < 0 ||
+        frameCount <= 0 ||
+        frameDuration <= 0.0f ||
+        width <= 0 || height <= 0 ||
+        row < 0)
+    {
+        return false;
+    }
+
+    if (m_animations.find(name) != m_animations.end())
+        return false;
+
+    AnimationClip clip(textureKey);
+
+    for (int i = 0; i < frameCount; ++i)
+    {
+        RECT rect;
+
+        rect.left = i * width;
+        rect.top = row * height;
+        rect.right = rect.left + width;
+        rect.bottom = rect.top + height;
+
+        clip.AddFrame(SpriteFrame(rect, frameDuration));
+    }
+
+    m_animations.emplace(name, std::move(clip));
+
+    return true;
+}
+
 const AnimationClip* AnimationManager::Get(
     const std::string& name) const
 {

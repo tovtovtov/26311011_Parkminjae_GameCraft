@@ -79,10 +79,6 @@ bool MapData::LoadCSV(const std::string& path)
     m_width = width;
     m_height = static_cast<int>(m_tiles.size());
 
-    std::cout << "Map loaded: "
-        << m_width << " x "
-        << m_height << '\n';
-
     return true;
 }
 
@@ -95,6 +91,31 @@ int MapData::GetTile(int x, int y) const
     }
 
     return m_tiles[y][x];
+}
+
+void MapData::Create(int width, int height, int fillTile)
+{
+    if (width <= 0 || height <= 0)
+        return;
+
+    m_width = width;
+    m_height = height;
+
+    m_tiles.assign(
+        height,
+        std::vector<int>(width, fillTile)
+    );
+}
+
+void MapData::SetTile(int x, int y, int tile)
+{
+    if (x < 0 || y < 0 ||
+        x >= m_width || y >= m_height)
+    {
+        return;
+    }
+
+    m_tiles[y][x] = tile;
 }
 
 int MapData::GetWidth() const
@@ -135,8 +156,7 @@ bool MapData::IsWalkable(
     if (GetTile(x, y) < 0)
         return false;
 
-    // 벽 타일이 존재하면 이동 불가
-    // 추후 콜리전 타일 내용 추가 예정
+    // wallMap(벽 또는 CollisionManager의 막힘 맵)에 타일이 있으면 이동 불가
 
     if (wallMap.GetTile(x, y) != -1)
         return false;
