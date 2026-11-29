@@ -67,11 +67,20 @@
     <Filter Include="EntityManager\Entity\Character\Player">
       <UniqueIdentifier>{9abb9852-6376-4e13-b4e2-6867daaf243e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Mob">
-      <UniqueIdentifier>{c4424ea3-a24c-41e4-8744-7828a32ffaa5}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Pathfinder">
       <UniqueIdentifier>{b9b2b857-29a9-4147-b6dc-7e0a35500c2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SkillManager">
+      <UniqueIdentifier>{80cbbfbd-d23a-4f71-94dd-5b4eb3c728d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SkillManager\Skill">
+      <UniqueIdentifier>{c069379e-fd5d-46b6-a107-3500649bd4ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SkillManager\Skill\MeleeSkill">
+      <UniqueIdentifier>{3bff2a5d-e265-40ce-898b-db491ae99326}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity\Character\Mob">
+      <UniqueIdentifier>{c4424ea3-a24c-41e4-8744-7828a32ffaa5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -143,7 +152,16 @@
       <Filter>Pathfinder</Filter>
     </ClCompile>
     <ClCompile Include="Mob.cpp">
-      <Filter>Mob</Filter>
+      <Filter>EntityManager\Entity\Character\Mob</Filter>
+    </ClCompile>
+    <ClCompile Include="Skill.cpp">
+      <Filter>SkillManager\Skill</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeSkill.cpp">
+      <Filter>SkillManager\Skill\MeleeSkill</Filter>
+    </ClCompile>
+    <ClCompile Include="SkillManager.cpp">
+      <Filter>SkillManager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -208,7 +226,16 @@
       <Filter>Pathfinder</Filter>
     </ClInclude>
     <ClInclude Include="Mob.h">
-      <Filter>Mob</Filter>
+      <Filter>EntityManager\Entity\Character\Mob</Filter>
+    </ClInclude>
+    <ClInclude Include="Skill.h">
+      <Filter>SkillManager\Skill</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeSkill.h">
+      <Filter>SkillManager\Skill\MeleeSkill</Filter>
+    </ClInclude>
+    <ClInclude Include="SkillManager.h">
+      <Filter>SkillManager</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

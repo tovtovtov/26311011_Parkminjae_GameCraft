@@ -16,6 +16,12 @@ Entity* EntityManager::AddEntity(
     return result;
 }
 
+const std::vector<std::unique_ptr<Entity>>&
+EntityManager::GetEntities() const
+{
+    return m_entities;
+}
+
 // 전체 객체 업데이트
 void EntityManager::Update(float deltaTime)
 {

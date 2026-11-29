@@ -59,6 +59,9 @@ private:
     // 난수 생성기
     std::mt19937 m_randomEngine;
 
+    // 사망 애니메이션 재생 여부
+    bool m_deathAnimationStarted;
+
 private:
     // 현재 위치를 타일 좌표로 변환
     std::pair<int, int> GetCurrentTile() const;
@@ -95,6 +98,9 @@ public:
         int maxWanderRadius = 10,
         const std::string& animationPrefix = "zombie"
     );
+
+    // 피해 처리
+    void TakeDamage(int damage) override;
 
     void Update(float deltaTime) override;
     void Render() const override;

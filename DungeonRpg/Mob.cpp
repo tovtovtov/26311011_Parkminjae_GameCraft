@@ -36,7 +36,8 @@ Mob::Mob(
     m_animationPrefix(animationPrefix),
     m_pathIndex(0),
     m_repathTimer(0.0f),
-    m_randomEngine(std::random_device{}())
+    m_randomEngine(std::random_device{}()),
+    m_deathAnimationStarted(false)
 {
     // 몬스터마다 배회 반경을 무작위로 설정
     if (minWanderRadius < 1)
@@ -290,14 +291,47 @@ void Mob::PlayMovementAnimation(bool isMoving)
     m_animator.Play(animationName);
 }
 
+void Mob::TakeDamage(int damage)
+{
+    if (IsDead())
+        return;
+
+    Character::TakeDamage(damage);
+
+    if (IsDead())
+    {
+        m_deathAnimationStarted = true;
+
+        m_animator.Play(
+            m_animationPrefix +
+            "_death_" +
+            m_facingDirection,
+            false
+        );
+    }
+}
+
 // =================================
 // AI 업데이트
 // =================================
 
 void Mob::Update(float deltaTime)
 {
+    // 사망 상태라면 AI를 중단하고 사망 애니메이션만 재생
     if (IsDead())
+    {
+        if (m_deathAnimationStarted)
+        {
+            m_animator.Update(deltaTime);
+
+            if (m_animator.IsFinished())
+            {
+                SetActive(false);
+            }
+        }
+
         return;
+    }
 
     float playerDistance = GetDistanceInTiles(
         m_player.GetPosition()
@@ -458,9 +492,6 @@ void Mob::Update(float deltaTime)
 
 void Mob::Render() const
 {
-    if (IsDead())
-        return;
-
     VEC2 scale = { 2.0f, 2.0f };
 
     m_animator.Render(m_position, scale);

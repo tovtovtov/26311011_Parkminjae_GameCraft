@@ -1,10 +1,14 @@
 
 #include "Player.h"
+#include "MeleeSkill.h"
+#include <memory>
+#include <vector>
 #include <cmath>
 
 Player::Player(
     InputManager& inputManager,
-    const AnimationManager& animationManager
+    const AnimationManager& animationManager,
+    EntityManager& entityManager
 )
     : Character(
         { 640.0f, 360.0f },
@@ -13,9 +17,45 @@ Player::Player(
     ),
     m_inputManager(inputManager),
     m_animator(animationManager),
-    m_isAttacking(false)
+    m_isAttacking(false),
+    m_entityManager(entityManager)
 {
+    // 기본 공격 스킬 등록
+    m_skillManager.AddSkill(
+        std::make_unique<MeleeSkill>(
+            10,     // 피해량
+            0.5f,   // 쿨타임
+            80.0f,  // 사거리
+            60.0f   // 공격 폭
+        )
+    );
+
     m_animator.Play("idle_down");
+}
+
+static std::vector<Character*> GetTargets(
+    const EntityManager& manager,
+    const Character* caster
+)
+{
+    std::vector<Character*> targets;
+
+    for (const auto& entity : manager.GetEntities())
+    {
+        if (!entity || !entity->IsActive())
+            continue;
+
+        Character* character =
+            dynamic_cast<Character*>(entity.get());
+
+        if (character == nullptr ||
+            character == caster)
+            continue;
+
+        targets.push_back(character);
+    }
+
+    return targets;
 }
 
 void Player::Update(float deltaTime)
@@ -23,6 +63,8 @@ void Player::Update(float deltaTime)
     // 사망한 캐릭터는 업데이트하지 않음
     if (IsDead())
         return;
+
+    m_skillManager.Update(deltaTime);
 
     // =================================
     // 1. 공격 중인 경우
@@ -34,17 +76,7 @@ void Player::Update(float deltaTime)
 
         if (m_animator.IsFinished())
         {
-            if (m_inputManager.IsPress('J'))
-            {
-                m_animator.Play(
-                    "attack_" + m_facingDirection,
-                    false
-                );
-            }
-            else
-            {
-                m_isAttacking = false;
-            }
+            m_isAttacking = false;
         }
 
         return;
@@ -88,16 +120,27 @@ void Player::Update(float deltaTime)
 
     if (m_inputManager.IsDown('J'))
     {
-        m_isAttacking = true;
-
-        m_animator.Play(
-            "attack_" + m_facingDirection,
-            false
+        auto targets = GetTargets(
+            m_entityManager,
+            this
         );
 
-        m_animator.Update(deltaTime);
+        if (m_skillManager.UseSkill(
+            0,
+            *this,
+            targets))
+        {
+            m_isAttacking = true;
 
-        return;
+            m_animator.Play(
+                "attack_" + m_facingDirection,
+                false
+            );
+
+            m_animator.Update(deltaTime);
+
+            return;
+        }
     }
 
     // =================================

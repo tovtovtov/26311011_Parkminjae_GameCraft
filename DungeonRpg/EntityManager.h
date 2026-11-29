@@ -45,6 +45,8 @@ public:
         return result;
     }
 
+    const std::vector<std::unique_ptr<Entity>>& GetEntities() const;
+
     // 전체 객체 업데이트
     void Update(float deltaTime);
 

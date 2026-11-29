@@ -1,7 +1,7 @@
-
 #include "DebugScene.h"
 #include "App.h"
 #include "Player.h"
+#include "Mob.h"
 
 #include <iostream>
 
@@ -129,7 +129,7 @@ void DebugScene::Init()
     }
 
     // =================================
-    // 5. 플레이어 애니메이션 등록
+    // 5-1. 플레이어 애니메이션 등록
     // =================================
 
     // Walk
@@ -184,12 +184,177 @@ void DebugScene::Init()
     );
 
     // =================================
-    // 6. EntityManager를 통해 플레이어 생성
+    // 5-2. 몹 애니메이션 등록
     // =================================
 
-    m_entityManager.CreateEntity<Player>(
+    auto RegisterMobAnimation =
+        [&](const std::string& prefix,
+            const std::string& action,
+            const std::string& direction,
+            const std::string& path,
+            int frameCount = 6,
+            float duration = 0.12f)
+        {
+            std::string name =
+                prefix + "_" + action + "_" + direction;
+
+            int texture = textureManager.Load(name, path);
+
+            if (texture < 0)
+            {
+                std::cerr << "Failed to load: "
+                    << path << '\n';
+
+                return false;
+            }
+
+            return animationManager.AddFromRow(
+                name,
+                texture,
+                0,
+                frameCount,
+                duration,
+                48,
+                48
+            );
+        };
+
+    std::string mob1Path =
+        "resource/character/monster/1/";
+
+    std::string mob1Directions[] =
+    {
+        "down", "left", "right", "up"
+    };
+
+    std::string mob1Files[] =
+    {
+        "D", "S", "S", "U"
+    };
+
+    for (int i = 0; i < 4; ++i)
+    {
+        std::string direction = mob1Directions[i];
+        std::string file = mob1Files[i];
+
+        // Walk
+        std::string walkPath =
+            mob1Path + file + "_Walk.png";
+
+        RegisterMobAnimation(
+            "monster1", "walk", direction,
+            walkPath
+        );
+
+        // Idle: Walk의 첫 프레임 사용
+        RegisterMobAnimation(
+            "monster1", "idle", direction,
+            walkPath, 1, 0.15f
+        );
+
+        // Death
+        RegisterMobAnimation(
+            "monster1", "death", direction,
+            mob1Path + file + "_Death.png"
+        );
+
+        // Attack: Special 리소스 사용
+        RegisterMobAnimation(
+            "monster1", "attack", direction,
+            mob1Path + file + "_Special.png"
+        );
+    }
+
+    std::string mob2Path =
+        "resource/character/monster/2/";
+
+    std::string mob2Directions[] =
+    {
+        "down", "left", "right", "up"
+    };
+
+    std::string mob2Files[] =
+    {
+        "D", "L", "R", "U"
+    };
+
+    for (int i = 0; i < 4; ++i)
+    {
+        std::string direction = mob2Directions[i];
+        std::string file = mob2Files[i];
+
+        std::string walkPath =
+            mob2Path + file + "_Walk.png";
+
+        // Walk
+        RegisterMobAnimation(
+            "monster2", "walk", direction,
+            walkPath
+        );
+
+        // Idle: Walk의 첫 프레임 사용
+        RegisterMobAnimation(
+            "monster2", "idle", direction,
+            walkPath, 1, 0.15f
+        );
+
+        // Death
+        RegisterMobAnimation(
+            "monster2", "death", direction,
+            mob2Path + file + "_Death.png"
+        );
+
+        // Attack
+        RegisterMobAnimation(
+            "monster2", "attack", direction,
+            mob2Path + file + "_Attack.png"
+        );
+    }
+
+    // =================================
+    // 플레이어 생성
+    // =================================
+
+    Player* player = m_entityManager.CreateEntity<Player>(
         m_inputManager,
-        animationManager
+        animationManager,
+        m_entityManager
+    );
+
+    // =================================
+    // 몬스터 생성
+    // =================================
+
+    // 몬스터 1
+    m_entityManager.CreateEntity<Mob>(
+        VEC2{ 800.0f, 480.0f },
+        * player,
+        m_groundMap,
+        m_wallMap,
+        animationManager,
+        30,
+        70.0f,
+        6.0f,
+        9.0f,
+        5,
+        10,
+        "monster1"
+    );
+
+    // 몬스터 2
+    m_entityManager.CreateEntity<Mob>(
+        VEC2{ 1120.0f, 800.0f },
+        * player,
+        m_groundMap,
+        m_wallMap,
+        animationManager,
+        50,
+        55.0f,
+        6.0f,
+        9.0f,
+        5,
+        10,
+        "monster2"
     );
 
     // =================================
