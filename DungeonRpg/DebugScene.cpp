@@ -1,12 +1,14 @@
 
 #include "DebugScene.h"
 #include "App.h"
+#include "Player.h"
 
 #include <iostream>
 
 DebugScene::DebugScene(
     ResourceManager& resourceManager,
-    InputManager& inputManager)
+    InputManager& inputManager
+)
     : m_resourceManager(resourceManager),
     m_inputManager(inputManager)
 {
@@ -27,7 +29,6 @@ void DebugScene::Init()
 
     auto& animationManager =
         m_resourceManager.GetAnimationManager();
-
 
     // =================================
     // 1. CSV 맵 데이터 로드
@@ -87,7 +88,6 @@ void DebugScene::Init()
         return;
     }
 
-
     // =================================
     // 3. 맵 렌더러 초기화
     // =================================
@@ -113,9 +113,8 @@ void DebugScene::Init()
         256
     );
 
-
     // =================================
-    // 4. 플레이어 애니메이션 등록
+    // 4. 플레이어 텍스처 로드
     // =================================
 
     int playerTexture = textureManager.Load(
@@ -124,7 +123,14 @@ void DebugScene::Init()
     );
 
     if (playerTexture < 0)
+    {
+        std::cerr << "Failed to load player texture\n";
         return;
+    }
+
+    // =================================
+    // 5. 플레이어 애니메이션 등록
+    // =================================
 
     // Walk
     animationManager.AddFromRow(
@@ -177,57 +183,51 @@ void DebugScene::Init()
         "attack_right", playerTexture, 11, 6, 0.07f, 64, 64
     );
 
-
     // =================================
-    // 5. 플레이어 생성
+    // 6. EntityManager를 통해 플레이어 생성
     // =================================
 
-    m_player = new Player(
+    m_entityManager.CreateEntity<Player>(
         m_inputManager,
         animationManager
     );
 
-
     // =================================
-    // 6. 배경 음악
+    // 7. 배경 음악
     // =================================
 
-    m_backgroundMusic = soundManager.Load(
+    /*m_backgroundMusic = soundManager.Load(
         "background_music",
         "resource/sound/the_mountain_retro_game.mp3"
     );
 
-    soundManager.Play("background_music", true);
+    soundManager.Play("background_music", true);*/
 }
 
 void DebugScene::Update()
 {
-    if (m_player == nullptr)
-        return;
-
     float deltaTime =
         App::GetInstance().GetTimeSystem().GetDeltaTime();
 
-    m_player->Update(deltaTime);
+    // 모든 활성 Entity 업데이트
+    m_entityManager.Update(deltaTime);
 }
 
 void DebugScene::Render()
 {
-    // 오브젝트 및 카메라 기능 추가 후 sort 기능 구현
+    // 바닥
     m_groundRenderer.Render();
 
-    if (m_player != nullptr)
-    {
-        m_player->Render();
-    }
+    // 플레이어 및 게임 객체
+    m_entityManager.Render();
 
+    // 지붕 및 벽
     m_wallRoofRenderer.Render();
-
     m_wallRenderer.Render();
 }
 
 void DebugScene::Destroy()
 {
-    delete m_player;
-    m_player = nullptr;
+    // 생성된 모든 Entity 삭제
+    m_entityManager.Clear();
 }

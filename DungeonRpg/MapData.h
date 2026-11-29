@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <string>
@@ -21,4 +20,11 @@ public:
     int GetWidth() const;
     int GetHeight() const;
     int GetTileSize() const;
+
+    // 이동 가능 타일 판정
+    bool IsWalkable(
+        int x,
+        int y,
+        const MapData& wallMap
+    ) const;
 };

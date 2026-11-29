@@ -4,12 +4,15 @@
 
 Player::Player(
     InputManager& inputManager,
-    const AnimationManager& animationManager)
-    : m_inputManager(inputManager),
+    const AnimationManager& animationManager
+)
+    : Character(
+        { 640.0f, 360.0f },
+        100,
+        150.0f
+    ),
+    m_inputManager(inputManager),
     m_animator(animationManager),
-    m_position{ 640.0f, 360.0f },
-    m_moveSpeed(150.0f),
-    m_facingDirection("down"),
     m_isAttacking(false)
 {
     m_animator.Play("idle_down");
@@ -17,6 +20,10 @@ Player::Player(
 
 void Player::Update(float deltaTime)
 {
+    // 사망한 캐릭터는 업데이트하지 않음
+    if (IsDead())
+        return;
+
     // =================================
     // 1. 공격 중인 경우
     // =================================
@@ -43,7 +50,6 @@ void Player::Update(float deltaTime)
         return;
     }
 
-
     // =================================
     // 2. 이동 입력
     // =================================
@@ -63,7 +69,6 @@ void Player::Update(float deltaTime)
     if (m_inputManager.IsPress('D'))
         moveX += 1.0f;
 
-
     // =================================
     // 3. 바라보는 방향 갱신
     // =================================
@@ -76,7 +81,6 @@ void Player::Update(float deltaTime)
         m_facingDirection = "up";
     else if (moveY > 0.0f)
         m_facingDirection = "down";
-
 
     // =================================
     // 4. 공격 입력
@@ -96,7 +100,6 @@ void Player::Update(float deltaTime)
         return;
     }
 
-
     // =================================
     // 5. 이동 및 애니메이션
     // =================================
@@ -106,6 +109,7 @@ void Player::Update(float deltaTime)
 
     if (isMoving)
     {
+        // 대각선 이동 속도 보정
         float length = std::sqrt(
             moveX * moveX + moveY * moveY
         );
@@ -113,6 +117,7 @@ void Player::Update(float deltaTime)
         moveX /= length;
         moveY /= length;
 
+        // Character에서 상속받은 위치와 이동 속도 사용
         m_position.x +=
             moveX * m_moveSpeed * deltaTime;
 
@@ -135,6 +140,9 @@ void Player::Update(float deltaTime)
 
 void Player::Render() const
 {
+    if (IsDead())
+        return;
+
     VEC2 scale{ 2.0f, 2.0f };
 
     m_animator.Render(m_position, scale);

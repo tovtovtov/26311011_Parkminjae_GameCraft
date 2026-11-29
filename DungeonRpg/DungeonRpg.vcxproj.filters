@@ -46,9 +46,6 @@
     <Filter Include="App\ResourceManager\AnimationManager\Animator">
       <UniqueIdentifier>{d05f148d-a980-4bbc-85e6-3dead46e4d1e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Player">
-      <UniqueIdentifier>{9abb9852-6376-4e13-b4e2-6867daaf243e}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Scene">
       <UniqueIdentifier>{cdea5127-86b1-432f-810a-5a0a53107128}</UniqueIdentifier>
     </Filter>
@@ -57,6 +54,24 @@
     </Filter>
     <Filter Include="Map">
       <UniqueIdentifier>{3a8e6d06-d51f-40a6-b618-4939c1d1e3d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager">
+      <UniqueIdentifier>{b4d7618f-9073-4bc7-8590-4fad98bbaac2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity">
+      <UniqueIdentifier>{4de938dd-4f76-421d-91a7-eea7258019a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity\Character">
+      <UniqueIdentifier>{056f8333-54f4-4fec-8f29-6fd8db4d040f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EntityManager\Entity\Character\Player">
+      <UniqueIdentifier>{9abb9852-6376-4e13-b4e2-6867daaf243e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Mob">
+      <UniqueIdentifier>{c4424ea3-a24c-41e4-8744-7828a32ffaa5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pathfinder">
+      <UniqueIdentifier>{b9b2b857-29a9-4147-b6dc-7e0a35500c2e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -101,7 +116,7 @@
       <Filter>App\ResourceManager\AnimationManager\Animator</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
-      <Filter>Player</Filter>
+      <Filter>EntityManager\Entity\Character\Player</Filter>
     </ClCompile>
     <ClCompile Include="_configLib.cpp">
       <Filter>소스 파일</Filter>
@@ -114,6 +129,21 @@
     </ClCompile>
     <ClCompile Include="MapData.cpp">
       <Filter>Map</Filter>
+    </ClCompile>
+    <ClCompile Include="Entity.cpp">
+      <Filter>EntityManager\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="Character.cpp">
+      <Filter>EntityManager\Entity\Character</Filter>
+    </ClCompile>
+    <ClCompile Include="EntityManager.cpp">
+      <Filter>EntityManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Pathfinder.cpp">
+      <Filter>Pathfinder</Filter>
+    </ClCompile>
+    <ClCompile Include="Mob.cpp">
+      <Filter>Mob</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -154,7 +184,7 @@
       <Filter>App\ResourceManager\AnimationManager\Animator</Filter>
     </ClInclude>
     <ClInclude Include="Player.h">
-      <Filter>Player</Filter>
+      <Filter>EntityManager\Entity\Character\Player</Filter>
     </ClInclude>
     <ClInclude Include="DebugScene.h">
       <Filter>Scene\DebugScene</Filter>
@@ -164,6 +194,21 @@
     </ClInclude>
     <ClInclude Include="MapData.h">
       <Filter>Map</Filter>
+    </ClInclude>
+    <ClInclude Include="Entity.h">
+      <Filter>EntityManager\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="Character.h">
+      <Filter>EntityManager\Entity\Character</Filter>
+    </ClInclude>
+    <ClInclude Include="EntityManager.h">
+      <Filter>EntityManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Pathfinder.h">
+      <Filter>Pathfinder</Filter>
+    </ClInclude>
+    <ClInclude Include="Mob.h">
+      <Filter>Mob</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

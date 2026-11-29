@@ -1,20 +1,16 @@
 
 #pragma once
 
+#include "Character.h"
 #include "InputManager.h"
 #include "Animator.h"
 #include <string>
 
-class Player
+class Player : public Character
 {
 private:
     InputManager& m_inputManager;
     Animator m_animator;
-
-    VEC2 m_position;
-    float m_moveSpeed;
-
-    std::string m_facingDirection;
 
     bool m_isAttacking;
 
@@ -24,6 +20,6 @@ public:
         const AnimationManager& animationManager
     );
 
-    void Update(float deltaTime);
-    void Render() const;
+    void Update(float deltaTime) override;
+    void Render() const override;
 };

@@ -4,7 +4,7 @@
 #include "Scene.h"
 #include "ResourceManager.h"
 #include "InputManager.h"
-#include "Player.h"
+#include "EntityManager.h"
 
 #include "MapData.h"
 #include "MapRenderer.h"
@@ -15,7 +15,8 @@ private:
     ResourceManager& m_resourceManager;
     InputManager& m_inputManager;
 
-    Player* m_player = nullptr;
+    // 게임 객체 관리
+    EntityManager m_entityManager;
 
     // 맵 데이터
     MapData m_groundMap;
@@ -27,7 +28,7 @@ private:
     MapRenderer m_wallRenderer;
     MapRenderer m_wallRoofRenderer;
 
-    // 사운드
+    // 배경 음악
     int m_backgroundMusic = -1;
 
 public:

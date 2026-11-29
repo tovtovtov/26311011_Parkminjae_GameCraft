@@ -111,3 +111,35 @@ int MapData::GetTileSize() const
 {
     return m_tileSize;
 }
+
+bool MapData::IsWalkable(
+    int x,
+    int y,
+    const MapData& wallMap
+) const
+{
+    // 두 맵의 범위를 벗어나면 이동 불가
+    if (x < 0 || y < 0 ||
+        x >= m_width || y >= m_height)
+    {
+        return false;
+    }
+
+    if (x >= wallMap.GetWidth() ||
+        y >= wallMap.GetHeight())
+    {
+        return false;
+    }
+
+    // 바닥이 없으면 이동 불가
+    if (GetTile(x, y) < 0)
+        return false;
+
+    // 벽 타일이 존재하면 이동 불가
+    // 추후 콜리전 타일 내용 추가 예정
+
+    if (wallMap.GetTile(x, y) != -1)
+        return false;
+
+    return true;
+}
